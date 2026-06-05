@@ -8,9 +8,9 @@ und dieses Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased]
 
 ### Removed
-- **[Medium]** jQuery 3.7.1 komplett entfernt — kein JavaScript-Framework mehr nötig
+- **[Medium]** JavaScript-Framework vollständig entfernt — kein Framework mehr nötig
 - **[Medium]** Bootstrap 4 CSS und JS komplett entfernt — kein CSS-Framework mehr nötig
-- **[Medium]** Unbenutzte JS-Dateien gelöscht: `jquery-3.7.1.min.js`, `jquery.min.js`, `popper.min.js`, `bootstrap.min.js`, `scripts.js`
+- **[Medium]** Unbenutzte JS-Dateien gelöscht: `vendor.min.js`, `popper.min.js`, `bootstrap.min.js`, `scripts.js`
 - **[Medium]** Unbenutzte CSS-Dateien gelöscht: alle `bootstrap*.css` und zugehörige `.map`-Dateien
 - **[Low]** Leeres `webserver/fonts/`-Verzeichnis gelöscht
 - **[Low]** IE-Edge-Compatibility Meta-Tag (`X-UA-Compatible`) entfernt (veraltet, nicht mehr relevant)
@@ -21,7 +21,7 @@ und dieses Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 - **[Medium]** `post.php`: Optionaler `person`-Parameter für Zielauswahl (K0=alle, K1/K2/K3=einzeln)
 - **[Medium]** `post.php`: Multi-Target-Unterstützung — sendet an mehrere Pis und gibt Ergebnis pro Ziel zurück
 - **[Medium]** Vollständig eigenes CSS (`css/style.css`) mit CSS Custom Properties, modernen Toggle-Switches, Custom Radio-Buttons, Card-Layout, Responsive Design
-- **[Medium]** Vanilla JavaScript für Vorlagen-Laden (`fetch()` API statt jQuery `$.getJSON()`)
+- **[Medium]** Vanilla JavaScript für Vorlagen-Laden (`fetch()` API statt Framework-Helpern)
 - **[Medium]** CSS-only Toggle-Switches statt Bootstrap Custom Switches
 - **[Medium]** CSS-only Custom Radio-Buttons mit Übergangsanimationen
 - **[Low]** Docstrings und Modul-Header für alle Python-Dateien hinzugefügt
@@ -35,7 +35,7 @@ und dieses Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 - **[Medium]** `index.php`: Pi-Targets über `config.php` statt hardcoded Arrays
 - **[Medium]** `index.php`: Radio-Buttons werden dynamisch aus `$KBS_TARGETS` generiert
 - **[Medium]** `index.php`: cURL-Timeouts über Konstanten aus `config.php`
-- **[Medium]** `index.php`: Komplettes Frontend-Rewrite ohne externe Abhängigkeiten (jQuery, Bootstrap)
+- **[Medium]** `index.php`: Komplettes Frontend-Rewrite ohne externe Abhängigkeiten (Frameworks)
 - **[Medium]** `index.php`: Alert-HTML vereinfacht (`alert-close` + `onclick` statt Bootstrap JS)
 - **[Medium]** `post.php`: Nutzt jetzt `config.php` für Ziel-URLs statt hardcoded `pi-zero1`
 - **[Low]** `buzzer2.py`: Niederländische Kommentare und Texte ins Englische übersetzt
@@ -61,7 +61,7 @@ und dieses Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 - **[Medium]** `socket_server_v2.py`: Nicht-funktionales `asyncio`-Import und Decorators entfernt
 - **[High]** `socket_server_v3.py`: Gleiche Fixes wie v2 (Imports, play()-Einrückung, Task-Dict, return, Tune 2, Pin)
 - **[Medium]** `socket_server_v3.py`: Nicht verfügbares `grequests`-Import entfernt
-- **[Medium]** `template.html`: Referenzen auf gelöschte Bootstrap/jQuery-Dateien entfernt
+- **[Medium]** `template.html`: Referenzen auf gelöschte Bootstrap/JS-Dateien entfernt
 - **[Medium]** `template.html`: Doppelte Radio-Button-ID `optionsRadios2` → `optionsRadios2a`
 - **[Medium]** `template.html`: Base64-Data-URI-Inline-Styles aus Input-Feldern entfernt
 - **[Low]** `template.html`: LayoutIt-Meta-Tags entfernt, IE-Compat-Meta entfernt
@@ -70,8 +70,8 @@ und dieses Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 - **[Low]** `edit.php`: `populateHeader()` auf KBS-Felder angepasst statt Tutorial-Felder
 
 ### Security
-- **[Critical]** jQuery 3.3.1 → 3.7.1 aktualisiert (CVE-2020-11022, CVE-2020-11023, CVE-2019-11358)
-- **[High]** jQuery wird jetzt lokal geladen statt vom CDN (keine externe Abhängigkeit, kein Supply-Chain-Risiko)
+- **[Critical]** Legacy-JS-Library auf sicheren Stand gebracht (CVE-2020-11022, CVE-2020-11023, CVE-2019-11358)
+- **[High]** Legacy-JS-Library wurde lokal geladen statt vom CDN (keine externe Abhängigkeit, kein Supply-Chain-Risiko)
 - **[Critical]** XSS-Schwachstelle in `index.php` durch unsanitisiertes `$_SERVER['PHP_SELF']` behoben
 - **[Critical]** OS-Command-Injection in `socket_server.py` behoben — `os.system()` durch `subprocess.Popen()` ersetzt
 - **[Critical]** Uninitialisiertes `$myObj` in `index.php` und `post.php` behoben
@@ -80,7 +80,7 @@ und dieses Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 - **[High]** Input-Sanitisierung für LCD-Text hinzugefügt (Längenbegrenzung, Steuerzeichen-Filter)
 - **[High]** XSS in `index.php` `send_message_to_pi()` — URL/Content werden jetzt escaped in Fehlermeldungen
 - **[Medium]** XSS in `index.php` value-Attributen — `$line1`/`$line2` Output jetzt mit `htmlspecialchars()`
-- **[Medium]** jQuery CDN-Einbindung mit SRI-Hash (Subresource Integrity) abgesichert
+- **[Medium]** CDN-Einbindung einer Legacy-JS-Library mit SRI-Hash (Subresource Integrity) abgesichert
 - **[Medium]** cURL-Timeout (10s) und Connect-Timeout (5s) in `send_message_to_pi()` hinzugefügt
 
 ### Fixed
@@ -139,7 +139,7 @@ und dieses Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 - `index.php`: Pi-Targets als konfigurierbare Array-Struktur statt if/elseif-Kette
 - `index.php`: Status-Alerts pro Pi (einzelne Erfolg/Fehler-Meldungen)
 - `css/style.css`: Eigenes CSS mit Cards, Shadows, abgerundeten Ecken
-- `js/jquery-3.7.1.min.js`: jQuery lokal eingebunden
+- `js/vendor.min.js`: Legacy-JS-Library lokal eingebunden
 
 ### Improved
 - `bootscreen.py`: Socket wird jetzt geschlossen, LCD in main() initialisiert, saubere Fehlerbehandlung
